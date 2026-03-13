@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SketchEasy - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="se-header">
+      <div class="se-header-inner">
+        <div class="se-logo">
+          <span class="se-logo-mark">S</span>
+          <span class="se-logo-text">SketchEasy</span>
+        </div>
+        <nav class="se-nav">
+          <a href="{{ url_for('index') }}">Home</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="se-main">
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+      <div class="se-flash-container">
+        {% for message in messages %}
+        <div class="se-flash">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="se-footer">
+      <p>SketchEasy &middot; Turn pictures into simple drawing guides.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+  </body>
+</html>
+

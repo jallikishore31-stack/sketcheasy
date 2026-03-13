@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Upload{% endblock %}
+
+{% block content %}
+<section class="se-hero">
+  <div class="se-hero-text">
+    <h1>From photo to simple shapes.</h1>
+    <p>Upload any image and SketchEasy will turn it into an easy step‑by‑step drawing guide using basic geometric shapes.</p>
+    <ul class="se-hero-list">
+      <li><strong>Upload</strong> a clear, simple photo or sketch.</li>
+      <li><strong>Analyze</strong> with OpenCV to find contours.</li>
+      <li><strong>Learn</strong> how to build your drawing from circles, rectangles, and triangles.</li>
+    </ul>
+  </div>
+  <div class="se-hero-card">
+    <form id="upload-form" action="{{ url_for('index') }}" method="post" enctype="multipart/form-data">
+      <label class="se-file-label">
+        <input type="file" name="image" id="image-input" accept="image/*" required />
+        <span id="file-label-text">Choose an image</span>
+      </label>
+      <button type="submit" class="se-button-primary">Generate drawing guide</button>
+      <p class="se-help-text">Supported: common image formats up to 10&nbsp;MB.</p>
+    </form>
+    <div id="upload-spinner" class="se-spinner hidden">
+      <div class="se-spinner-dot"></div>
+      <p>Analyzing your image&hellip;</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

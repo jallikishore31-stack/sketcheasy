@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Guide{% endblock %}
+
+{% block content %}
+<section class="se-result">
+  <div class="se-result-header">
+    <h1>Your drawing guide is ready.</h1>
+    <p>{{ summary }}</p>
+  </div>
+
+  <div class="se-result-grid">
+    <div class="se-result-panel">
+      <h2>Original image</h2>
+      <div class="se-image-frame">
+        <img src="{{ original_image }}" alt="Uploaded image" />
+      </div>
+    </div>
+    <div class="se-result-panel">
+      <h2>Shape breakdown</h2>
+      <div class="se-image-frame">
+        <img src="{{ guide_image }}" alt="Shape-based drawing guide" />
+      </div>
+    </div>
+  </div>
+
+  <section class="se-steps">
+    <h2>Step‑by‑step drawing plan</h2>
+    <ol>
+      {% for step in steps %}
+      <li>{{ step }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <div class="se-actions">
+    <a href="{{ url_for('index') }}" class="se-button-secondary">Try another image</a>
+  </div>
+</section>
+{% endblock %}
+
